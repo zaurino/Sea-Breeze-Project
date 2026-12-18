@@ -48,7 +48,7 @@ section{padding:clamp(90px,11vw,210px) var(--pad);position:relative}
 /* первый экран */
 #top{position:relative;color:#fff;background:var(--ink)}
 .motion #top{height:270svh}
-.stage{position:relative;height:100svh;overflow:clip}
+.stage{position:relative;height:100vh;height:100svh;overflow:hidden;overflow:clip}
 .motion .stage{position:sticky;top:0}
 #top .stage{min-height:560px}
 .sea,.shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -82,7 +82,7 @@ h1 i{display:inline-block;font-style:inherit}
 .tongues{margin-top:clamp(80px,10vw,180px)}
 .tongues p{color:var(--mute);margin-bottom:12px}
 .tongues ul{display:flex;gap:.42em;width:max-content;font-size:clamp(60px,12vw,240px);line-height:1.15;letter-spacing:-.06em;white-space:nowrap}
-.tongues ul{font-weight:600}.tongues li:nth-child(even){color:var(--coral)}
+.tongues ul{font-weight:600}.tongues li:nth-child(5n+2),.tongues li:nth-child(5n+4){color:var(--coral)}
 html:not(.motion) .tongues ul{flex-wrap:wrap;width:auto;font-size:clamp(38px,5vw,80px)}
 
 /* с чего начну */
@@ -270,3 +270,25 @@ footer a{padding:6px 0;transition:color .25s}footer a:hover{color:var(--coral)}
   #contact .gate{font-size:23vw}
 }
 @media(max-width:900px) and (max-height:760px){.pledge .lead{font-size:26px}.pledge .lead+p{font-size:15px;margin-top:8px}.finish{gap:14px;inset-block-end:14px}.card li a,.card li span{padding:8px 0}}
+/* макет целиком на вертикальных экранах */
+html:not(.motion) .plate{inset:0;width:100%;transform:none}
+@media(max-aspect-ratio:8/5){.motion .plate{left:6%;transform:translate(-6%,-50%)}}
+@media(max-aspect-ratio:1/1){
+  .motion .plate{left:0;top:calc(50% - 33.5vw);width:119vw;transform:none;transform-origin:0 50%}
+  .motion .words{inset:calc(50% + 33.5vw) 0 auto;padding:26px var(--pad) 0;background:none;text-align:center}
+  .nightword{inset:26px var(--pad) auto}
+}
+
+/* вертикальный экран: офис, языки, финал */
+.view{position:absolute;inset:0}html:not(.motion) .view{display:contents}
+.tall #office .scene{height:340svh}
+.tall .view{--t:36%;--s:10%;--b:0px;--c:40vw;clip-path:inset(var(--t) var(--s) var(--b) var(--s) round var(--c) var(--c) 0 0)}
+.tall #office .stage img{inset:calc(56% - 42.2vw) auto auto -25vw;width:150vw;height:84.4vw;max-width:none;transform-origin:50% 68%;clip-path:none}
+.tall .tongues{overflow:hidden;margin-inline:calc(var(--pad)*-1)}.tall .tongues p{padding-inline:var(--pad)}
+.tall .tongues ul{gap:0;animation:tongues 20s linear infinite}
+.tall .tongues li{padding-right:.42em}
+@keyframes tongues{to{transform:translateX(-50%)}}
+.tall #contact .scene{height:280svh}
+.tall .floor{display:none}
+.tall #contact .gate{mix-blend-mode:normal;color:transparent;background:url(assets/terrace.jpg) 40% 50%/cover;-webkit-background-clip:text;background-clip:text}
+@media(max-width:350px){.card li{font-size:14px;gap:10px}}

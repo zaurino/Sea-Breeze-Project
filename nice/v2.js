@@ -52,9 +52,12 @@ setLang('ru');
 if(!window.gsap||!window.ScrollTrigger)root.classList.remove('motion');
 if(root.classList.contains('motion')){
   gsap.registerPlugin(ScrollTrigger);
-  const small=matchMedia('(max-width:760px)').matches;
   const scrub=(trigger,o={})=>({trigger,start:'top top',end:'bottom bottom',scrub:.6,...o});
   const enter=(trigger,start='top 82%')=>({trigger,start,once:true});
+
+  // вертикальный экран: те же сцены, но картинка видна целиком и без огромных слоёв, которые не тянет iPhone
+  const upright=matchMedia('(max-aspect-ratio:1/1)'),tall=upright.matches;
+  root.classList.toggle('tall',tall);upright.addEventListener('change',()=>location.reload());
 
   gsap.to('.progress',{scaleX:1,ease:'none',scrollTrigger:{scrub:.3,start:0,end:'max'}});
 
@@ -103,7 +106,8 @@ if(root.classList.contains('motion')){
   gsap.fromTo('.ink span',{opacity:.2},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:ink,start:'top 82%',end:'bottom 48%',scrub:.4}});
   gsap.from('.career div',{y:40,opacity:0,duration:1.1,stagger:.12,ease:'expo.out',scrollTrigger:enter('.career')});
   const tongue=$('.tongues ul');
-  gsap.fromTo(tongue,{x:()=>innerWidth*.35},{x:()=>-(tongue.scrollWidth-innerWidth*.85),ease:'none',scrollTrigger:{trigger:'.tongues',start:'top bottom',end:'bottom top',scrub:.6,invalidateOnRefresh:true}});
+  if(tall)tongue.append(...[...tongue.children].map(l=>{const c=l.cloneNode(true);c.ariaHidden='true';return c})); // бежит сама, см. v2.css
+  else gsap.fromTo(tongue,{x:()=>innerWidth*.35},{x:()=>-(tongue.scrollWidth-innerWidth*.85),ease:'none',scrollTrigger:{trigger:'.tongues',start:'top bottom',end:'bottom top',scrub:.6,invalidateOnRefresh:true}});
 
   // с чего начну
   setStep(0);
@@ -117,12 +121,18 @@ if(root.classList.contains('motion')){
   gsap.from('.audience article',{y:120,rotation:i=>i?3:-3,opacity:0,duration:1.4,stagger:.12,ease:'expo.out',scrollTrigger:enter('.audience','top 85%')});
 
   // макет: кадр раскрывается, наступает вечер, загорается витрина
-  gsap.timeline({scrollTrigger:scrub('#model .scene'),defaults:{ease:'none'}})
+  const show=gsap.timeline({scrollTrigger:scrub('#model .scene',{invalidateOnRefresh:true}),defaults:{ease:'none'}});
+  if(tall){ // вертикальный экран: от крупного плана отъезжаем, пока макет не виден целиком
+    const box=$('#model .stage'),plate=$('.plate'),H=()=>box.clientHeight,W=()=>box.clientWidth,h=()=>plate.offsetHeight;
+    const zoom=()=>H()*.6/h(),ease='power1.inOut',duration=.3;
+    show.fromTo('.frame',{'--t':()=>H()*.32+'px','--b':()=>H()*.1+'px','--s':()=>W()*.06+'px','--c':'20px'},
+        {'--t':()=>H()*.5-h()/2+'px','--b':()=>H()*.5-h()/2+'px','--s':'0px','--c':'0px',duration,ease},0)
+      .fromTo(plate,{scale:zoom,x:()=>W()/2-plate.offsetWidth*.33*zoom(),y:()=>H()*.11},{scale:1,x:0,y:0,duration,ease},0);
+  }else show
     .to('.frame',{'--t':'0%','--s':'0%','--b':'0%','--c':'0px',duration:.28,ease:'power1.inOut'},0)
     .to('#model h2',{autoAlpha:0,y:-60,duration:.14},.06)
-    .fromTo('.plate',{scale:1.2},{scale:1,duration:.3},0)
-    .fromTo('.plate',small?{xPercent:20}:{xPercent:0},{xPercent:small?-14:0,duration:.95},0)
-    .fromTo('.dayword',{autoAlpha:0,y:60},{autoAlpha:1,y:0,duration:.1},.28)
+    .fromTo('.plate',{scale:1.2},{scale:1,duration:.3},0);
+  show.fromTo('.dayword',{autoAlpha:0,y:60},{autoAlpha:1,y:0,duration:.1},.28)
     .to('.dayword',{autoAlpha:0,y:-50,duration:.08},.5)
     .to('.night',{opacity:1,duration:.24},.48)
     .fromTo('.nightword',{autoAlpha:0,y:60},{autoAlpha:1,y:0,duration:.1},.7)
@@ -156,7 +166,18 @@ if(root.classList.contains('motion')){
   gsap.from('.targets strong',{xPercent:-12,opacity:0,duration:1.3,stagger:.14,ease:'expo.out',scrollTrigger:enter('.targets')});
 
   // офис: арка раскрывается в фасад, затем камера входит в дверь
-  gsap.timeline({scrollTrigger:scrub('#office .scene'),defaults:{ease:'none'}})
+  const door=gsap.timeline({scrollTrigger:scrub('#office .scene',{invalidateOnRefresh:true}),defaults:{ease:'none'}});
+  if(tall){
+    const box=$('#office .stage'),front=$('#office .front'),H=()=>box.clientHeight,h=()=>front.offsetHeight,duration=.36,ease='power1.inOut';
+    door.fromTo('.view',{'--t':()=>H()*.36+'px','--b':'0px','--s':()=>box.clientWidth*.1+'px','--c':()=>box.clientWidth*.4+'px'},
+        {'--t':()=>H()*.56-h()/2+'px','--b':()=>H()*.44-h()/2+'px','--s':'0px','--c':'0px',duration,ease},0)
+      .fromTo(front,{scale:()=>H()/h(),y:()=>H()*.12-h()*.18},{scale:1,y:0,duration,ease},0)
+      .to(front,{scale:3,duration:.24,ease:'power2.in'},.46)
+      .set('#office .room',{opacity:1},.56)
+      .to(front,{autoAlpha:0,duration:.1},.6)
+      .fromTo('#office .room',{scale:1.5},{scale:1,duration:.26,ease:'power1.out'},.58)
+      .to({},{duration:.14},.86);
+  }else door
     .to('#office .front',{'--t':'0%','--s':'0%','--c':'0vw',duration:.38,ease:'power1.inOut'},0)
     .to('#office h2',{autoAlpha:0,y:-70,duration:.14},.06)
     .to('#office .front',{scale:7,duration:.4,ease:'power2.in'},.44)
@@ -166,17 +187,23 @@ if(root.classList.contains('motion')){
 
   // финал: пролёт сквозь букву «н» на террасу
   const gate=$('.gate'),key=$('.gate b');
+  const end=gsap.timeline({scrollTrigger:scrub('#contact .scene'),defaults:{ease:'none'}});
   const aim=()=>{ // точка на левой стойке буквы: она растёт и открывает кадр
     gsap.set(gate,{scale:1});
     const g=gate.getBoundingClientRect(),k=key.getBoundingClientRect();
     gate.style.transformOrigin=`${k.left-g.left+k.width*.2}px ${k.top-g.top+k.height*.56}px`;
   };
-  aim();ScrollTrigger.addEventListener('refreshInit',aim);
-  gsap.timeline({scrollTrigger:scrub('#contact .scene'),defaults:{ease:'none'}})
-    .fromTo('.terrace',{scale:1.25},{scale:1,duration:.75,ease:'power1.out'},.05)
-    .fromTo(gate,{scale:1},{scale:46,duration:.5,ease:'power3.in'},.1)
-    .to(gate,{autoAlpha:0,duration:.08},.52)
-    .fromTo('#contact .shade',{opacity:0},{opacity:1,duration:.14},.5)
+  if(tall)end // картинка в буквах, затем кадр раскрывается из-за слова
+    .fromTo(gate,{scale:1},{scale:1.2,duration:.24,ease:'power1.in'},0)
+    .fromTo('.terrace',{clipPath:'inset(50% 8% 50% 8% round 24px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',duration:.34,ease:'power1.inOut'},.16)
+    .to(gate,{autoAlpha:0,duration:.09},.14);
+  else{
+    aim();ScrollTrigger.addEventListener('refreshInit',aim);
+    end.fromTo('.terrace',{scale:1.25},{scale:1,duration:.75,ease:'power1.out'},.05)
+      .fromTo(gate,{scale:1},{scale:46,duration:.5,ease:'power3.in'},.1)
+      .to(gate,{autoAlpha:0,duration:.08},.52);
+  }
+  end.fromTo('#contact .shade',{opacity:0},{opacity:1,duration:.14},.5)
     .fromTo('.pledge>*',{autoAlpha:0,y:60},{autoAlpha:1,y:0,duration:.12,stagger:.05,ease:'power2.out'},.6)
     .fromTo('.card',{autoAlpha:0,y:140,rotation:4},{autoAlpha:1,y:0,rotation:0,duration:.2,ease:'power3.out'},.64)
     .to({},{duration:.12},.88);
