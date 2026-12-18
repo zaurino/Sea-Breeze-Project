@@ -138,7 +138,7 @@ if(root.classList.contains('motion')){
     .fromTo('.nightword',{autoAlpha:0,y:60},{autoAlpha:1,y:0,duration:.1},.7)
     .to({},{duration:.1},.9);
   const path=$$('.path li'),story=$('.story'),shots=['0 0','100% 0','0 100%','100% 100%'];
-  const walk=p=>{const i=Math.min(3,Math.floor(p*4));story.style.backgroundPosition=shots[i];path.forEach((l,n)=>l.classList.toggle('on',n<=i))};
+  const walk=p=>{const i=Math.min(2,Math.floor(p*3));story.style.backgroundPosition=shots[p<.08?0:p<.2?1:p<.33?2:3];path.forEach((l,n)=>l.classList.toggle('on',n<=i))};
   gsap.fromTo('.path li',{'--line':0},{'--line':1,stagger:.5,duration:.5,ease:'none',scrollTrigger:{trigger:'.path',start:'top 70%',end:'bottom 55%',scrub:.5,onUpdate:s=>walk(s.progress),onRefresh:s=>walk(s.progress)}});
 
   // QR: камера ищет код, ловит его, открывается сайт
