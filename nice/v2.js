@@ -161,6 +161,7 @@ if(root.classList.contains('motion')){
 
   // план и смета
   gsap.from('details',{y:50,opacity:0,duration:1.1,stagger:.09,ease:'expo.out',scrollTrigger:enter('.phases')});
+  gsap.from('.rent strong',{yPercent:40,opacity:0,duration:1.3,stagger:.14,ease:'expo.out',scrollTrigger:enter('.rent ul')});
   gsap.from('.budget',{scale:.9,y:80,duration:1.4,ease:'expo.out',scrollTrigger:enter('.budget','top 90%')});
   gsap.fromTo('.parts li',{opacity:.18},{opacity:1,stagger:.5,duration:.5,ease:'none',scrollTrigger:{trigger:'.parts',start:'top 78%',end:'bottom 62%',scrub:.4}});
   gsap.from('.targets strong',{xPercent:-12,opacity:0,duration:1.3,stagger:.14,ease:'expo.out',scrollTrigger:enter('.targets')});

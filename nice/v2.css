@@ -292,3 +292,11 @@ html:not(.motion) .plate{inset:0;width:100%;transform:none}
 .tall .floor{display:none}
 .tall #contact .gate{mix-blend-mode:normal;color:transparent;background:url(assets/terrace.jpg) 40% 50%/cover;-webkit-background-clip:text;background-clip:text}
 @media(max-width:350px){.card li{font-size:14px;gap:10px}}
+
+/* плата за место */
+.rent{margin-top:clamp(64px,8vw,140px)}
+.rent h3{font-size:clamp(29px,3.2vw,62px);max-width:16em}
+.rent ul{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin:clamp(22px,2.6vw,48px) 0;padding-bottom:clamp(22px,2.4vw,44px);border-bottom:1px solid #0a1b2b26}
+.rent strong{display:block;font-weight:600;font-size:clamp(60px,10vw,200px);line-height:1.1;letter-spacing:-.035em;word-spacing:.04em;color:var(--sea);white-space:nowrap}
+.rent .rate{max-width:44em}
+@media(max-width:760px){.rent ul{grid-template-columns:1fr;gap:22px}.rent strong{font-size:19vw}}
