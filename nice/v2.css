@@ -302,3 +302,9 @@ html:not(.motion) .plate{inset:0;width:100%;transform:none}
 @media(max-width:760px){.rent ul{grid-template-columns:1fr;gap:22px}.rent strong{font-size:19vw}}
 #plan .pair.duty{padding:clamp(64px,8vw,140px) 0 0}
 .parts li+li{margin-top:.4em}
+.permit{margin-top:clamp(64px,8vw,140px);padding:clamp(26px,4vw,72px);border:2px solid var(--sea);border-radius:clamp(20px,2.6vw,44px)}
+.permit h3{font-size:clamp(29px,3.2vw,62px);max-width:16em}
+.permit ul{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:clamp(22px,2.6vw,48px)}
+.permit strong{display:block;font-weight:600;font-size:clamp(44px,6.4vw,128px);line-height:1.05;letter-spacing:-.04em;color:var(--sea);white-space:nowrap}
+.permit p{margin-top:.4em}
+@media(max-width:760px){.permit ul{grid-template-columns:1fr;gap:22px}.permit strong{font-size:11vw}}
