@@ -301,3 +301,4 @@ html:not(.motion) .plate{inset:0;width:100%;transform:none}
 .rent .rate{max-width:44em}
 @media(max-width:760px){.rent ul{grid-template-columns:1fr;gap:22px}.rent strong{font-size:19vw}}
 #plan .pair.duty{padding:clamp(64px,8vw,140px) 0 0}
+.parts li+li{margin-top:.4em}
