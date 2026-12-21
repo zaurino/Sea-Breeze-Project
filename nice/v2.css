@@ -300,3 +300,4 @@ html:not(.motion) .plate{inset:0;width:100%;transform:none}
 .rent strong{display:block;font-weight:600;font-size:clamp(60px,10vw,200px);line-height:1.1;letter-spacing:-.035em;word-spacing:.04em;color:var(--sea);white-space:nowrap}
 .rent .rate{max-width:44em}
 @media(max-width:760px){.rent ul{grid-template-columns:1fr;gap:22px}.rent strong{font-size:19vw}}
+#plan .pair.duty{padding:clamp(64px,8vw,140px) 0 0}
